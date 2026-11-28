@@ -60,6 +60,19 @@ Represents the absolute value function ``|x|``:
 BayesBase.expectation(ClosedFormExpectation(), Abs(), Normal(0, 1))
 ```
 
+## [ShiftedReLU](@id lib-shifted-relu)
+
+```@docs
+ShiftedReLU
+```
+
+Represents the shifted ReLU (call-option payoff) function ``\max(0, x - k)``:
+
+```julia
+# Computes E_q[max(0, x - 1.0)] where q is LogNormal (Black-Scholes formula)
+BayesBase.expectation(ClosedFormExpectation(), ShiftedReLU(1.0), LogNormal(0.2, 0.5))
+```
+
 ## [Product](@id lib-product)
 
 ```@docs

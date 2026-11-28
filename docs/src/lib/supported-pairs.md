@@ -157,6 +157,16 @@ Distribution ``q \sim \mathrm{LogNormal}(\mu, \sigma)``, where ``\mu`` is the lo
 | `Base.Fix1(logpdf, LogNormal(μ, σ))` | ``\mathbb{E}_q[\log p_{\mathrm{LogN}}(x)]`` |
 | `Base.Fix1(logpdf, ReLUForwardMessage(m_x, v_x))` | ``\mathbb{E}_q[\log m_{f \to y}(y)]``, ``m_{f \to y} = \Phi(-\alpha_x)\delta(y) + \mathbf{1}_{y>0}\mathcal{N}(y;\,m_x,v_x)`` |
 | `Base.Fix1(logpdf, ReLUBackwardMessage(m_y, v_y))` | ``\mathbb{E}_q[\log m_{f \to x}(x)]``, ``m_{f \to x}(x) \propto \mathcal{N}(\max(0,x);\,m_y,v_y)`` |
+| `ShiftedReLU(k)` | ``\mathbb{E}_q[\max(0, x - k)]`` (Black-Scholes formula) |
+| `Square() ∘ ShiftedReLU(k)` | ``\mathbb{E}_q[\max(0, x - k)^2]`` |
+
+### Gradients
+
+A 2-element `SVector` with the derivatives ``[\nabla_\mu, \nabla_\sigma]``.
+
+| Function `f` | Expression |
+|:-------------|:-----------|
+| `ShiftedReLU(k)` | ``\mathbb{E}_q[\max(0, x - k) \cdot \nabla_{(\mu,\sigma)} \log q(x)]`` |
 
 ## [Multivariate Normal Distribution](@id lib-mvnormal)
 
