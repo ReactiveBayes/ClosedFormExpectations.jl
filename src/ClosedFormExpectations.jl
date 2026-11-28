@@ -71,6 +71,8 @@ include("expressions/Square.jl")
 include("expressions/Power.jl")
 include("expressions/xlog2x.jl")
 include("expressions/Abs.jl")
+include("expressions/Probit.jl")
+include("expressions/GELU.jl")
 
 # extra distributions
 include("expressions/distributions/LogGamma.jl")
@@ -88,6 +90,7 @@ include("Exponential/Exponential.jl")
 # normal
 include("Normal/expectation.jl")
 include("Normal/relu_messages.jl")
+include("Normal/probit_gelu.jl")
 include("Normal/williams/normal.jl")
 include("Normal/williams/normal_mean_variance.jl")
 include("Normal/williams/ef_parametrization.jl")
