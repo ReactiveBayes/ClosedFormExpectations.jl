@@ -8,6 +8,7 @@
     # Integrands of every kind the package has a closed form for, and some it has none for
     integrands = Any[
         log, log ∘ identity, xlogx, xlog2x, sin, Abs(),
+        ShiftedReLU(0.5), Square() ∘ ShiftedReLU(0.5),
         Square() ∘ log, Power(Val(3)) ∘ log, log ∘ ExpLogSquare(0.1, 0.9),
         log ∘ Product((ExpLogSquare(0.1, 0.9), ExpLogSquare(1.0, 2.0))),
         LogGammaKernel(2.0, 3.0), LogGammaKernel(2.0, 0.0), LogGammaKernel(2.0, -0.5),

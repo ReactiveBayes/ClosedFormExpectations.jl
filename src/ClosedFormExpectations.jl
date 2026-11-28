@@ -71,6 +71,7 @@ include("expressions/Square.jl")
 include("expressions/Power.jl")
 include("expressions/xlog2x.jl")
 include("expressions/Abs.jl")
+include("expressions/ShiftedReLU.jl")
 
 # extra distributions
 include("expressions/distributions/LogGamma.jl")
@@ -101,6 +102,7 @@ include("Gamma/relu_messages.jl")
 # lognormal
 include("LogNormal/expectation.jl")
 include("LogNormal/relu_messages.jl")
+include("LogNormal/shifted_relu.jl")
 include("Gamma/williams_gamma_ef.jl")
 
 # the expectation protocol of BayesBase
