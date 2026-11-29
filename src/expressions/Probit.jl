@@ -1,5 +1,3 @@
-export Probit
-
 import Distributions: Normal, cdf
 using LinearAlgebra: dot
 
