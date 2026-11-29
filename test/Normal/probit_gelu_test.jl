@@ -6,7 +6,7 @@
     for _ in 1:10
         a, b = randn(rng) * 2, randn(rng) * 2
         μ, σ = randn(rng) * 3, 0.5 + rand(rng) * 3
-        central_limit_theorem_test(ClosedFormExpectation(), Probit(a, b), Normal(μ, σ))
+        central_limit_theorem_test(ClosedFormExpectation(), ClosedFormExpectations.Probit(a, b), Normal(μ, σ))
     end
 end
 
@@ -18,7 +18,7 @@ end
     for _ in 1:10
         a, b = randn(rng) * 2, randn(rng) * 2
         μ, σ = randn(rng) * 3, 0.5 + rand(rng) * 3
-        central_limit_theorem_test(ClosedFormExpectation(), Probit(a, b), Normal(μ, σ), BayesBase.expectation_score)
+        central_limit_theorem_test(ClosedFormExpectation(), ClosedFormExpectations.Probit(a, b), Normal(μ, σ), BayesBase.expectation_score)
     end
 end
 
@@ -52,7 +52,7 @@ end
         n = rand(rng, 2:5)
         w, b = randn(rng, n), randn(rng)
         μ, Σ = randn(rng, n), generate_random_posdef_matrix(rng, n)
-        central_limit_theorem_test(ClosedFormExpectation(), Probit(w, b), MvNormal(μ, Σ))
+        central_limit_theorem_test(ClosedFormExpectation(), ClosedFormExpectations.Probit(w, b), MvNormal(μ, Σ))
     end
 end
 
@@ -73,7 +73,7 @@ end
         w, b = randn(rng, n), randn(rng)
         μ, Σ = randn(rng, n), generate_random_posdef_matrix(rng, n) + I
         q = MvNormalMeanCovariance(μ, Σ)
-        f = Probit(w, b)
+        f = ClosedFormExpectations.Probit(w, b)
 
         N = 10^6
         samples = eachcol(rand(StableRNG(123), q, N))
@@ -96,7 +96,7 @@ end
         w, b = randn(rng, n), randn(rng)
         μ, Σ = randn(rng, n), generate_random_posdef_matrix(rng, n)
         q = convert(ExponentialFamilyDistribution, MvNormalMeanCovariance(μ, Σ))
-        f = Probit(w, b)
+        f = ClosedFormExpectations.Probit(w, b)
 
         N = 10^6
         samples = eachcol(rand(StableRNG(123), q, N))
