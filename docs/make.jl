@@ -28,5 +28,5 @@ makedocs(
 )
 
 if get(ENV, "CI", nothing) == "true"
-    deploydocs(repo = "github.com/biaslab/ClosedFormExpectations.jl.git", devbranch = "main", forcepush = true)
+    deploydocs(repo = "github.com/ReactiveBayes/ClosedFormExpectations.jl.git", devbranch = "main", forcepush = true)
 end

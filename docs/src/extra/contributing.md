@@ -4,7 +4,7 @@ We welcome contributions to `ClosedFormExpectations.jl`. This page describes how
 
 ## Reporting Bugs
 
-We track bugs using [GitHub Issues](https://github.com/biaslab/ClosedFormExpectations.jl/issues). Please provide:
+We track bugs using [GitHub Issues](https://github.com/ReactiveBayes/ClosedFormExpectations.jl/issues). Please provide:
 
 - Versions of Julia and `ClosedFormExpectations.jl`
 - A minimal reproducible example
