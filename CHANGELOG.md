@@ -13,6 +13,15 @@ All notable changes to ClosedFormExpectations.jl are documented here. The format
 - `GELU()`, the integrand `x Φ(x)`, with a closed-form expectation and gradient under a univariate
   Normal.
 
+## [1.0.1]
+
+### Fixed
+
+- The repository moved to the ReactiveBayes organization. The documentation now deploys to
+  <https://reactivebayes.github.io/ClosedFormExpectations.jl>, and the README and the contributing
+  page link to the new repository. The 1.0.0 documentation was never built, so this release also
+  publishes the stable documentation.
+
 ## [1.0.0]
 
 The package now computes through the expectation protocol of BayesBase 1.7, with
