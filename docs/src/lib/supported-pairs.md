@@ -131,6 +131,8 @@ Distribution ``q \sim \mathcal{N}(\mu, \sigma^2)``.
 | `Base.Fix1(logpdf, LogGamma(α, β))` | ``\mathbb{E}_q[\log p_{\mathrm{LG}}(x)]`` |
 | `LogGammaKernel(α, β)` | ``\mathbb{E}_q[\beta x - e^x / \alpha]``, for any real ``\beta`` |
 | `Base.Fix1(logpdf, ReLUBackwardMessage(m_y, v_y))` | ``\mathbb{E}_q[\log m_{f \to x}(x)]``, ``m_{f \to x}(x) \propto \mathcal{N}(\max(0,x);\,m_y,v_y)`` |
+| `ClosedFormExpectations.Probit(a, b)` | ``\mathbb{E}_q[\Phi(a x + b)]`` |
+| `GELU()` | ``\mathbb{E}_q[x\,\Phi(x)]`` |
 
 ### Gradients
 
@@ -143,6 +145,8 @@ A 2-element `SVector` with the derivatives ``[\nabla_\mu, \nabla_\sigma]``.
 | `Base.Fix1(logpdf, Laplace(...))` | ``\mathbb{E}_q[\log p_{\mathrm{Lap}}(x) \cdot \nabla_{(\mu,\sigma)} \log q(x)]`` |
 | `Base.Fix1(logpdf, LogGamma(α, β))` | ``\mathbb{E}_q[\log p_{\mathrm{LG}}(x) \cdot \nabla_{(\mu,\sigma)} \log q(x)]`` |
 | `LogGammaKernel(α, β)` | ``\mathbb{E}_q[(\beta x - e^x / \alpha) \cdot \nabla_{(\mu,\sigma)} \log q(x)]`` |
+| `ClosedFormExpectations.Probit(a, b)` | ``\mathbb{E}_q[\Phi(a x + b) \cdot \nabla_{(\mu,\sigma)} \log q(x)]`` |
+| `GELU()` | ``\mathbb{E}_q[x\,\Phi(x) \cdot \nabla_{(\mu,\sigma)} \log q(x)]`` |
 
 ## [LogNormal Distribution](@id lib-lognormal)
 
@@ -171,6 +175,15 @@ Distribution ``q \sim \mathcal{N}(\boldsymbol{\mu}, \boldsymbol{\Sigma})``.
 |:-------------|:-----------|
 | `Base.Fix1(logpdf, MvNormal(...))` | ``\mathbb{E}_q[\log p_{\mathcal{N}}(\mathbf{x})]`` |
 | `Base.Fix1(logpdf, LinearLogGamma(α, β, w))` | ``\mathbb{E}_q[\log p_{\mathrm{LLG}}(\mathbf{x})]`` |
+| `ClosedFormExpectations.Probit(w, b)` | ``\mathbb{E}_q[\Phi(\mathbf{w}^\top \mathbf{x} + b)]`` |
+
+### Gradients
+
+Packed parameter vectors under `MvNormalMeanCovariance` (``(\nabla_{\boldsymbol{\mu}}, \nabla_{\boldsymbol{\Sigma}})``) and `ExponentialFamilyDistribution{MvNormalMeanCovariance}` (``(\nabla_{\boldsymbol{\eta}_1}, \nabla_{\boldsymbol{\eta}_2})``):
+
+| Function `f` | Expression |
+|:-------------|:-----------|
+| `ClosedFormExpectations.Probit(w, b)` | ``\mathbb{E}_q[\Phi(\mathbf{w}^\top \mathbf{x} + b) \cdot \nabla_\theta \log q(\mathbf{x})]`` |
 
 ## [ExponentialFamily Parametrizations](@id lib-ef-pairs)
 

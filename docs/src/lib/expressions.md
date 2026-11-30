@@ -60,6 +60,35 @@ Represents the absolute value function ``|x|``:
 BayesBase.expectation(ClosedFormExpectation(), Abs(), Normal(0, 1))
 ```
 
+## [Probit](@id lib-probit)
+
+```@docs
+ClosedFormExpectations.Probit
+```
+
+Represents the probit function ``\Phi(a x + b)`` (or ``\Phi(\mathbf{w}^\top \mathbf{x} + b)`` for a weight vector ``\mathbf{w}``):
+
+```julia
+# Computes E_q[Φ(1.5x - 0.3)] where q is Normal
+BayesBase.expectation(ClosedFormExpectation(), ClosedFormExpectations.Probit(1.5, -0.3), Normal(0, 1))
+
+# Computes E_q[Φ(wᵀx + b)] where q is MvNormal
+BayesBase.expectation(ClosedFormExpectation(), ClosedFormExpectations.Probit([0.5, -1.0], 0.2), MvNormal(zeros(2), [1.0 0.0; 0.0 1.0]))
+```
+
+## [GELU](@id lib-gelu)
+
+```@docs
+ClosedFormExpectations.GELU
+```
+
+Represents the exact Gaussian Error Linear Unit ``x \Phi(x)``:
+
+```julia
+# Computes E_q[x Φ(x)] where q is Normal
+BayesBase.expectation(ClosedFormExpectation(), ClosedFormExpectations.GELU(), Normal(0, 1))
+```
+
 ## [Product](@id lib-product)
 
 ```@docs

@@ -4,6 +4,15 @@ All notable changes to ClosedFormExpectations.jl are documented here. The format
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0]
+
+### Added
+
+- `Probit(a, b)`, the integrand `Φ(a x + b)`, with a closed-form expectation and gradient under a
+  univariate Normal, and, for a vector `a`, under a multivariate Normal.
+- `GELU()`, the integrand `x Φ(x)`, with a closed-form expectation and gradient under a univariate
+  Normal.
+
 ## [1.0.1]
 
 ### Fixed
