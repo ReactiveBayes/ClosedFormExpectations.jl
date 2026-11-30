@@ -29,7 +29,7 @@ end
     rng = StableRNG(42)
     for _ in 1:10
         μ, σ = randn(rng) * 3, 0.5 + rand(rng) * 3
-        central_limit_theorem_test(ClosedFormExpectation(), GELU(), Normal(μ, σ))
+        central_limit_theorem_test(ClosedFormExpectation(), ClosedFormExpectations.GELU(), Normal(μ, σ))
     end
 end
 
@@ -40,7 +40,7 @@ end
     rng = StableRNG(42)
     for _ in 1:10
         μ, σ = randn(rng) * 3, 0.5 + rand(rng) * 3
-        central_limit_theorem_test(ClosedFormExpectation(), GELU(), Normal(μ, σ), BayesBase.expectation_score)
+        central_limit_theorem_test(ClosedFormExpectation(), ClosedFormExpectations.GELU(), Normal(μ, σ), BayesBase.expectation_score)
     end
 end
 

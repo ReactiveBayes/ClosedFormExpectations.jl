@@ -79,14 +79,14 @@ BayesBase.expectation(ClosedFormExpectation(), ClosedFormExpectations.Probit([0.
 ## [GELU](@id lib-gelu)
 
 ```@docs
-GELU
+ClosedFormExpectations.GELU
 ```
 
 Represents the exact Gaussian Error Linear Unit ``x \Phi(x)``:
 
 ```julia
 # Computes E_q[x Φ(x)] where q is Normal
-BayesBase.expectation(ClosedFormExpectation(), GELU(), Normal(0, 1))
+BayesBase.expectation(ClosedFormExpectation(), ClosedFormExpectations.GELU(), Normal(0, 1))
 ```
 
 ## [Product](@id lib-product)

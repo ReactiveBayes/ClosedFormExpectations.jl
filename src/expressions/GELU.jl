@@ -1,5 +1,3 @@
-export GELU
-
 import Distributions: Normal, cdf
 
 """
