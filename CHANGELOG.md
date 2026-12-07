@@ -8,6 +8,10 @@ All notable changes to ClosedFormExpectations.jl are documented here. The format
 
 ### Added
 
+- `LogNormalKernel(ξ, w)`, the unnormalised log-density `(ξ - 1) log x - (w / 2) (log x)²` of a
+  `LogNormal` in Gaussian natural parameters for any real `ξ` and `w` (including improper `w ≤ 0`),
+  with closed-form expectations and gradients under `Gamma` (and its exponential family form) and
+  `Exponential`, and closed-form expectation under `LogNormal`.
 - `Probit(a, b)`, the integrand `Φ(a x + b)`, with a closed-form expectation and gradient under a
   univariate Normal, and, for a vector `a`, under a multivariate Normal.
 - `GELU()`, the integrand `x Φ(x)`, with a closed-form expectation and gradient under a univariate

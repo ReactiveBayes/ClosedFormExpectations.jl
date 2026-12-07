@@ -12,6 +12,7 @@
         Square() ∘ log, Power(Val(3)) ∘ log, log ∘ ExpLogSquare(0.1, 0.9),
         log ∘ Product((ExpLogSquare(0.1, 0.9), ExpLogSquare(1.0, 2.0))),
         LogGammaKernel(2.0, 3.0), LogGammaKernel(2.0, 0.0), LogGammaKernel(2.0, -0.5),
+        LogNormalKernel(1.5, 2.0), LogNormalKernel(1.5, 0.0), LogNormalKernel(1.5, -0.5),
         Base.Fix1(logpdf, Exponential(1.5)),
         Base.Fix1(logpdf, LogNormal(0.1, 0.9)),
         Base.Fix1(logpdf, Gamma(3.0, 0.5)),
