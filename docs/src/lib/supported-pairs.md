@@ -58,6 +58,7 @@ The gradients are vectors of length one, with respect to ``\lambda``.
 | `log` | ``\mathbb{E}_q[\log x]`` |
 | `Base.Fix1(logpdf, Exponential(...))` | ``\mathbb{E}_q[\log p_{\mathrm{Exp}}(x)]`` |
 | `Base.Fix1(logpdf, LogNormal(μ, σ))` | ``\mathbb{E}_q[\log p_{\mathrm{LogN}}(x)]`` |
+| `LogNormalKernel(ξ, w)` | ``\mathbb{E}_q[(\xi - 1)\log x - \frac{w}{2}(\log x)^2]``, for any real ``\xi, w`` |
 | `log ∘ ExpLogSquare(μ, σ)` | ``\mathbb{E}_q\left[-\frac{(\log x - \mu)^2}{2\sigma^2}\right]`` |
 
 ### Gradients
@@ -68,6 +69,7 @@ The gradients are vectors of length one, with respect to ``\lambda``.
 | `log ∘ ExpLogSquare(μ, σ)` | ``\mathbb{E}_q\left[-\frac{(\log x - \mu)^2}{2\sigma^2} \cdot \nabla_\lambda \log q(x)\right]`` |
 | `Base.Fix1(logpdf, Exponential(...))` | ``\mathbb{E}_q[\log p_{\mathrm{Exp}}(x) \cdot \nabla_\lambda \log q(x)]`` |
 | `Base.Fix1(logpdf, LogNormal(μ, σ))` | ``\mathbb{E}_q[\log p_{\mathrm{LogN}}(x) \cdot \nabla_\lambda \log q(x)]`` |
+| `LogNormalKernel(ξ, w)` | ``\mathbb{E}_q[((\xi - 1)\log x - \frac{w}{2}(\log x)^2) \cdot \nabla_\lambda \log q(x)]`` |
 
 ## [Gamma Distribution](@id lib-gamma)
 
@@ -87,6 +89,7 @@ Distribution ``q \sim \mathrm{Gamma}(\alpha, \theta)``, where ``\alpha`` is the 
 | `Power(Val(3)) ∘ log` | ``\mathbb{E}_q[(\log x)^3]`` |
 | `log ∘ ExpLogSquare(μ, σ)` | ``\mathbb{E}_q\left[-\frac{(\log x - \mu)^2}{2\sigma^2}\right]`` |
 | `Base.Fix1(logpdf, LogNormal(μ, σ))` | ``\mathbb{E}_q[\log p_{\mathrm{LogN}}(x)]`` |
+| `LogNormalKernel(ξ, w)` | ``\mathbb{E}_q[(\xi - 1)\log x - \frac{w}{2}(\log x)^2]``, for any real ``\xi, w`` |
 | `Base.Fix1(logpdf, Gamma(...))` | ``\mathbb{E}_q[\log p_{\mathrm{Gamma}}(x)]`` |
 | `Base.Fix1(logpdf, Normal(...))` | ``\mathbb{E}_q[\log p_{\mathrm{Normal}}(x)]`` |
 | `Base.Fix1(logpdf, ReLUForwardMessage(m_x, v_x))` | ``\mathbb{E}_q[\log m_{f \to y}(y)]``, ``m_{f \to y} = \Phi(-\alpha_x)\delta(y) + \mathbf{1}_{y>0}\mathcal{N}(y;\,m_x,v_x)`` |
@@ -111,6 +114,7 @@ A 2-element `SVector` with the derivatives ``[\nabla_\alpha, \nabla_\theta]``.
 | `Square() ∘ log` | ``\mathbb{E}_q[(\log x)^2 \cdot \nabla_{(\alpha,\theta)} \log q(x)]`` |
 | `log ∘ ExpLogSquare(μ, σ)` | ``\mathbb{E}_q[\ldots \cdot \nabla_{(\alpha,\theta)} \log q(x)]`` |
 | `Base.Fix1(logpdf, LogNormal(μ, σ))` | ``\mathbb{E}_q[\log p_{\mathrm{LogN}}(x) \cdot \nabla_{(\alpha,\theta)} \log q(x)]`` |
+| `LogNormalKernel(ξ, w)` | ``\mathbb{E}_q[((\xi - 1)\log x - \frac{w}{2}(\log x)^2) \cdot \nabla_{(\alpha,\theta)} \log q(x)]`` |
 | `Base.Fix1(logpdf, Gamma(...))` | ``\mathbb{E}_q[\log p_{\mathrm{Gamma}}(x) \cdot \nabla_{(\alpha,\theta)} \log q(x)]`` |
 | `Base.Fix1(logpdf, Normal(...))` | ``\mathbb{E}_q[\log p_{\mathrm{Normal}}(x) \cdot \nabla_{(\alpha,\theta)} \log q(x)]`` |
 
@@ -159,6 +163,7 @@ Distribution ``q \sim \mathrm{LogNormal}(\mu, \sigma)``, where ``\mu`` is the lo
 | `Base.Fix1(logpdf, Gamma(...))` | ``\mathbb{E}_q[\log p_{\mathrm{Gamma}}(x)]`` |
 | `Base.Fix1(logpdf, Normal(...))` | ``\mathbb{E}_q[\log p_{\mathcal{N}}(x)]`` |
 | `Base.Fix1(logpdf, LogNormal(μ, σ))` | ``\mathbb{E}_q[\log p_{\mathrm{LogN}}(x)]`` |
+| `LogNormalKernel(ξ, w)` | ``\mathbb{E}_q[(\xi - 1)\log x - \frac{w}{2}(\log x)^2]``, for any real ``\xi, w`` |
 | `Base.Fix1(logpdf, ReLUForwardMessage(m_x, v_x))` | ``\mathbb{E}_q[\log m_{f \to y}(y)]``, ``m_{f \to y} = \Phi(-\alpha_x)\delta(y) + \mathbf{1}_{y>0}\mathcal{N}(y;\,m_x,v_x)`` |
 | `Base.Fix1(logpdf, ReLUBackwardMessage(m_y, v_y))` | ``\mathbb{E}_q[\log m_{f \to x}(x)]``, ``m_{f \to x}(x) \propto \mathcal{N}(\max(0,x);\,m_y,v_y)`` |
 
