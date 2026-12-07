@@ -19,3 +19,8 @@ end
     E_x2 = exp(2 * μ_q + 2 * σ_q^2)
     return -0.5 * log(2 * pi * v_p) - (E_x2 - 2 * μ_p * E_x + μ_p^2) / (2 * v_p)
 end
+
+@supports_expectation function expectation(::ClosedFormExpectation, f::LogNormalKernel, q::LogNormal)
+    μ_q, σ_q = q.μ, q.σ
+    return (f.ξ - one(f.ξ)) * μ_q - (f.w / 2) * (μ_q^2 + σ_q^2)
+end

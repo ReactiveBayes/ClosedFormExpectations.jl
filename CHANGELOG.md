@@ -4,6 +4,15 @@ All notable changes to ClosedFormExpectations.jl are documented here. The format
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `LogNormalKernel(ξ, w)`, the unnormalised log-density `(ξ - 1) log x - (w / 2) (log x)²` of a
+  `LogNormal` in Gaussian natural parameters for any real `ξ` and `w` (including improper `w ≤ 0`),
+  with closed-form expectations and gradients under `Gamma` (and its exponential family form) and
+  `Exponential`, and closed-form expectation under `LogNormal`.
+
 ## [1.1.0]
 
 ### Added

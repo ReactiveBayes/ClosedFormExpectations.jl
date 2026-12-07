@@ -77,6 +77,7 @@ include("expressions/GELU.jl")
 # extra distributions
 include("expressions/distributions/LogGamma.jl")
 include("expressions/LogGammaKernel.jl")
+include("expressions/LogNormalKernel.jl")
 include("expressions/distributions/ReLUForwardMessage.jl")
 include("expressions/distributions/ReLUBackwardMessage.jl")
 

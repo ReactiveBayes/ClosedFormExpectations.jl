@@ -70,6 +70,18 @@ end
     return E_logexplogsquare - E_logx
 end
 
+@supports_expectation function expectation(backend::ClosedFormExpectation, f::LogNormalKernel, q::Gamma)
+    E_logx = expectation(backend, log, q)
+    E_log2x = expectation(backend, Square() ∘ log, q)
+    return (f.ξ - one(f.ξ)) * E_logx - (f.w / 2) * E_log2x
+end
+
+@supports_expectation_gradient function expectation_gradient(backend::ClosedFormExpectation, f::LogNormalKernel, q::Gamma)
+    g_logx = expectation_gradient(backend, log, q)
+    g_log2x = expectation_gradient(backend, Square() ∘ log, q)
+    return (f.ξ - one(f.ξ)) * g_logx - (f.w / 2) * g_log2x
+end
+
 @supports_expectation_gradient function expectation_gradient(::ClosedFormExpectation, p::LogpdfOf{<:GammaDistributionsFamily}, q::Gamma)
     α_p, θ_p = shape(p.x), scale(p.x)
     α_q, θ_q = shape(q), scale(q)
