@@ -4,6 +4,19 @@ All notable changes to ClosedFormExpectations.jl are documented here. The format
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0]
+
+### Added
+
+- Closed-form expectations and gradients of `exp`, `sin`, `cos`, `sinh` and `cosh` under a
+  univariate Normal, from its moment generating function.
+- `Affine(a, b)`, the function `a x + b`, or `wᵀx + b` for a vector `a`. The composition
+  `f ∘ Affine(a, b)` has an expectation under a univariate Normal, and with a vector under a
+  multivariate Normal, wherever `f` has one under a univariate Normal, since an affine function of
+  a normal variable is normal. Its gradient follows by the chain rule, under a `Normal`, a
+  `NormalMeanVariance`, a `MvNormalMeanCovariance` and the exponential family forms of the last
+  two. `Affine` is not exported.
+
 ## [1.1.0]
 
 ### Added

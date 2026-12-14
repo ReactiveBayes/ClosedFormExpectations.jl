@@ -89,6 +89,30 @@ Represents the exact Gaussian Error Linear Unit ``x \Phi(x)``:
 BayesBase.expectation(ClosedFormExpectation(), ClosedFormExpectations.GELU(), Normal(0, 1))
 ```
 
+## [Affine](@id lib-affine)
+
+```@docs
+ClosedFormExpectations.Affine
+```
+
+Represents the affine function ``a x + b`` (or ``\mathbf{w}^\top \mathbf{x} + b`` for a weight vector ``\mathbf{w}``). It is composed with another integrand, and the composition has a closed form under a normal wherever that integrand has one under a univariate normal:
+
+```julia
+import ClosedFormExpectations: Affine
+
+# Computes E_q[sin(2x + 0.5)] where q is Normal
+BayesBase.expectation(ClosedFormExpectation(), sin ∘ Affine(2.0, 0.5), Normal(0, 1))
+
+# The moment generating function E_q[exp(t x)], here at t = -0.7
+BayesBase.expectation(ClosedFormExpectation(), exp ∘ Affine(-0.7), Normal(0, 1))
+
+# Computes E_q[|wᵀx + b|] where q is MvNormal
+BayesBase.expectation(ClosedFormExpectation(), Abs() ∘ Affine([0.5, -1.0], 0.2), MvNormal(zeros(2), [1.0 0.0; 0.0 1.0]))
+
+# Its gradient with respect to the mean and the covariance
+BayesBase.expectation_gradient(ClosedFormExpectation(), Abs() ∘ Affine([0.5, -1.0], 0.2), MvNormalMeanCovariance(zeros(2), [1.0 0.0; 0.0 1.0]))
+```
+
 ## [Product](@id lib-product)
 
 ```@docs
@@ -110,6 +134,15 @@ xlog2x
 ```
 
 Computes ``x (\log x)^2`` with proper handling of ``x = 0``.
+
+### `exp`, `sin`, `cos`, `sinh` and `cosh`
+
+The functions of Base are integrands as they are, with closed forms under a [normal](@ref lib-normal):
+
+```julia
+# Computes E_q[sin(x)] where q is Normal
+BayesBase.expectation(ClosedFormExpectation(), sin, Normal(0.3, 0.8))
+```
 
 ### `xlogx`
 

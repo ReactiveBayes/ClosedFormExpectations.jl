@@ -7,8 +7,11 @@
 
     # Integrands of every kind the package has a closed form for, and some it has none for
     integrands = Any[
-        log, log ∘ identity, xlogx, xlog2x, sin, Abs(),
+        log, log ∘ identity, xlogx, xlog2x, exp, sin, cos, sinh, cosh, tanh, Abs(),
         ClosedFormExpectations.Probit(1.5, -0.3), ClosedFormExpectations.Probit([0.5, -1.0], 0.2), ClosedFormExpectations.GELU(),
+        sin ∘ ClosedFormExpectations.Affine(1.5, -0.3), exp ∘ ClosedFormExpectations.Affine([0.5, -1.0], 0.2),
+        Abs() ∘ ClosedFormExpectations.Affine(1.5, -0.3), tanh ∘ ClosedFormExpectations.Affine(1.5, -0.3),
+        Base.Fix1(logpdf, Laplace(0.5, 2.0)) ∘ ClosedFormExpectations.Affine([0.5, -1.0], 0.2),
         Square() ∘ log, Power(Val(3)) ∘ log, log ∘ ExpLogSquare(0.1, 0.9),
         log ∘ Product((ExpLogSquare(0.1, 0.9), ExpLogSquare(1.0, 2.0))),
         LogGammaKernel(2.0, 3.0), LogGammaKernel(2.0, 0.0), LogGammaKernel(2.0, -0.5),

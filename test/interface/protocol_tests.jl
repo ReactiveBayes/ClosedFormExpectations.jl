@@ -216,6 +216,11 @@ end
         (Base.Fix1(logpdf, Normal(1.0, 2.0)), normal),
         (Base.Fix1(logpdf, Laplace(0.5, 2.0)), normal),
         (Base.Fix1(logpdf, LogGamma(2.0, 3.0)), normal),
+        (exp, normal),
+        (sin, normal),
+        (cos, normal),
+        (sinh, normal),
+        (cosh, normal),
         (log, exponential),
         (Base.Fix1(logpdf, Exponential(1.5)), exponential),
     ]
@@ -228,5 +233,5 @@ end
     # A router chooses the closed form, and the numerical backend for the rest
     router = BayesBase.ExpectationFirstOf(cfe, Quantiles())
     @test BayesBase.expectation_gradient(router, log, gamma) == BayesBase.expectation_gradient(cfe, log, gamma)
-    @test BayesBase.expectation_gradient(router, sin, normal) ≈ BayesBase.expectation_gradient(Quantiles(), sin, normal)
+    @test BayesBase.expectation_gradient(router, tanh, normal) ≈ BayesBase.expectation_gradient(Quantiles(), tanh, normal)
 end
