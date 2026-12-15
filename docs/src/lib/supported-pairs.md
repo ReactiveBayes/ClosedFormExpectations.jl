@@ -137,6 +137,25 @@ Distribution ``q \sim \mathcal{N}(\mu, \sigma^2)``.
 | `Base.Fix1(logpdf, ReLUBackwardMessage(m_y, v_y))` | ``\mathbb{E}_q[\log m_{f \to x}(x)]``, ``m_{f \to x}(x) \propto \mathcal{N}(\max(0,x);\,m_y,v_y)`` |
 | `ClosedFormExpectations.Probit(a, b)` | ``\mathbb{E}_q[\Phi(a x + b)]`` |
 | `GELU()` | ``\mathbb{E}_q[x\,\Phi(x)]`` |
+| `exp` | ``\mathbb{E}_q[e^x] = e^{\mu + \sigma^2/2}`` |
+| `sin` | ``\mathbb{E}_q[\sin x] = \sin(\mu)\, e^{-\sigma^2/2}`` |
+| `cos` | ``\mathbb{E}_q[\cos x] = \cos(\mu)\, e^{-\sigma^2/2}`` |
+| `sinh` | ``\mathbb{E}_q[\sinh x] = \sinh(\mu)\, e^{\sigma^2/2}`` |
+| `cosh` | ``\mathbb{E}_q[\cosh x] = \cosh(\mu)\, e^{\sigma^2/2}`` |
+| `f ∘ ClosedFormExpectations.Affine(a, b)` | ``\mathbb{E}_q[f(a x + b)]``, for any `f` of this table |
+
+!!! note "Exponential functions"
+    The last five follow from the moment generating function of a normal,
+    ``\mathbb{E}_q[e^{t x}] = e^{t\mu + t^2\sigma^2/2}``, which holds for a complex ``t``: the
+    hyperbolic functions are sums of exponentials with ``t = \pm 1``, and the trigonometric ones
+    with ``t = \pm i``. The moment generating function itself is `exp ∘ Affine(t)`, and the real
+    and imaginary parts of the characteristic function are `cos ∘ Affine(t)` and `sin ∘ Affine(t)`.
+
+!!! note "Affine functions"
+    An affine function of a normal variable is normal, ``a x + b \sim \mathcal{N}(a\mu + b, a^2\sigma^2)``,
+    so the expectation of `f ∘ Affine(a, b)` is the expectation of `f` under that normal. This is
+    a rule and not a closed form of its own: it holds wherever `f` has a closed form, and so does
+    its gradient, by the chain rule. See [Affine](@ref lib-affine).
 
 ### Gradients
 
@@ -151,6 +170,10 @@ A 2-element `SVector` with the derivatives ``[\nabla_\mu, \nabla_\sigma]``.
 | `LogGammaKernel(α, β)` | ``\mathbb{E}_q[(\beta x - e^x / \alpha) \cdot \nabla_{(\mu,\sigma)} \log q(x)]`` |
 | `ClosedFormExpectations.Probit(a, b)` | ``\mathbb{E}_q[\Phi(a x + b) \cdot \nabla_{(\mu,\sigma)} \log q(x)]`` |
 | `GELU()` | ``\mathbb{E}_q[x\,\Phi(x) \cdot \nabla_{(\mu,\sigma)} \log q(x)]`` |
+| `exp` | ``\mathbb{E}_q[e^x \cdot \nabla_{(\mu,\sigma)} \log q(x)]`` |
+| `sin`, `cos` | ``\mathbb{E}_q[\sin x \cdot \nabla_{(\mu,\sigma)} \log q(x)]``, and the same for ``\cos x`` |
+| `sinh`, `cosh` | ``\mathbb{E}_q[\sinh x \cdot \nabla_{(\mu,\sigma)} \log q(x)]``, and the same for ``\cosh x`` |
+| `f ∘ ClosedFormExpectations.Affine(a, b)` | ``\mathbb{E}_q[f(a x + b) \cdot \nabla_{(\mu,\sigma)} \log q(x)]``, for any `f` of this table |
 
 ## [LogNormal Distribution](@id lib-lognormal)
 
@@ -181,6 +204,13 @@ Distribution ``q \sim \mathcal{N}(\boldsymbol{\mu}, \boldsymbol{\Sigma})``.
 | `Base.Fix1(logpdf, MvNormal(...))` | ``\mathbb{E}_q[\log p_{\mathcal{N}}(\mathbf{x})]`` |
 | `Base.Fix1(logpdf, LinearLogGamma(α, β, w))` | ``\mathbb{E}_q[\log p_{\mathrm{LLG}}(\mathbf{x})]`` |
 | `ClosedFormExpectations.Probit(w, b)` | ``\mathbb{E}_q[\Phi(\mathbf{w}^\top \mathbf{x} + b)]`` |
+| `f ∘ ClosedFormExpectations.Affine(w, b)` | ``\mathbb{E}_q[f(\mathbf{w}^\top \mathbf{x} + b)]``, for any `f` with an expectation under a [univariate normal](@ref lib-normal) |
+
+!!! note "Affine functions"
+    Under a multivariate normal ``\mathbf{w}^\top \mathbf{x} + b \sim \mathcal{N}(\mathbf{w}^\top \boldsymbol{\mu} + b,\, \mathbf{w}^\top \boldsymbol{\Sigma} \mathbf{w})``,
+    so every expectation under a univariate normal gives one of a function of a linear
+    combination under a multivariate normal. For example `exp ∘ Affine(w)` is the moment
+    generating function ``e^{\mathbf{w}^\top \boldsymbol{\mu} + \mathbf{w}^\top \boldsymbol{\Sigma} \mathbf{w} / 2}``.
 
 ### Gradients
 
@@ -189,6 +219,7 @@ Packed parameter vectors under `MvNormalMeanCovariance` (``(\nabla_{\boldsymbol{
 | Function `f` | Expression |
 |:-------------|:-----------|
 | `ClosedFormExpectations.Probit(w, b)` | ``\mathbb{E}_q[\Phi(\mathbf{w}^\top \mathbf{x} + b) \cdot \nabla_\theta \log q(\mathbf{x})]`` |
+| `f ∘ ClosedFormExpectations.Affine(w, b)` | ``\mathbb{E}_q[f(\mathbf{w}^\top \mathbf{x} + b) \cdot \nabla_\theta \log q(\mathbf{x})]``, for any `f` with a gradient under a [univariate normal](@ref lib-normal) |
 
 ## [ExponentialFamily Parametrizations](@id lib-ef-pairs)
 

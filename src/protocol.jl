@@ -6,8 +6,9 @@ import ExponentialFamily: ExponentialFamilyDistribution, ProductOf, NormalMeanVa
 # Most closed forms are methods of `expectation` and `expectation_gradient` defined with
 # `@supports_expectation` and `@supports_expectation_gradient`, which also declare them. The pairs
 # below follow from those by a rule instead: a sum over a `Categorical`, a product of log-densities
-# or a `Product` expression split into its parts, and a distribution converted to the one the
-# closed forms take. The rules are tried in a fixed order, in one method each for the support, the
+# or a `Product` expression split into its parts, an integrand of an `Affine` function of a normal
+# taken under the normal of that function, and a distribution converted to the one the closed
+# forms take. The rules are tried in a fixed order, in one method each for the support, the
 # expectation and the gradient, so that they cannot be ambiguous with each other. The macros'
 # methods are more specific and are chosen before them.
 
@@ -19,6 +20,11 @@ function supports_expectation(backend::ClosedFormExpectation, ::Type{F}, ::Type{
     # which the backend does not claim: an expectation under a product of distributions needs the
     # points of each component, which a numerical backend has
     Q <: Categorical && return F !== Any
+    # An integrand of an `Affine` function of a normal, under the normal of that function
+    if F <: AffineOf
+        P = pushforward_type(F, Q)
+        P === nothing || return supports_expectation(backend, outer_type(F), P)
+    end
     Q <: GammaShapeRate && return supports_expectation(backend, F, Gamma{parameter_type(Q)})
     Q <: ExponentialFamilyDistribution && return supports_expectation(backend, F, standard_type(Q))
     return false
@@ -39,6 +45,9 @@ function expectation(backend::ClosedFormExpectation, f::F, q) where {F}
     F <: ComposedFunction{typeof(log), <:Product} &&
         return sum(multiplier -> expectation(backend, log ∘ multiplier, q), f.inner.multipliers)
     q isa Categorical && return categorical_expectation(f, q)
+    if F <: AffineOf && pushforward_type(F, typeof(q)) !== nothing
+        return expectation(backend, f.outer, pushforward(f.inner, q))
+    end
     q isa GammaShapeRate && return expectation(backend, f, convert(Gamma, q))
     return expectation(backend, f, convert(Distribution, q)) # an `ExponentialFamilyDistribution`
 end
@@ -83,6 +92,12 @@ function supports_derived_gradient(
         return supports_expectation_gradient(backend, LogpdfOf{L}, Q) &&
             supports_expectation_gradient(backend, LogpdfOf{R}, Q)
     end
+    # The gradient of an integrand of an `Affine` function of a normal, from the gradient under the
+    # normal of that function and the chain rule
+    if G <: AffineOf
+        P = gradient_pushforward_type(G, Q)
+        P === nothing || return supports_expectation_gradient(backend, outer_type(G), P)
+    end
     # Under a `NormalMeanVariance` and the exponential family forms of a `NormalMeanVariance` and a
     # `Gamma`, from the gradient under a `Normal` or a `Gamma` and the Jacobian
     Q <: NormalMeanVariance && return supports_expectation_gradient(backend, G, Normal{parameter_type(Q)})
@@ -99,6 +114,7 @@ function derived_gradient(backend, f::G, q) where {G}
         return expectation_gradient(backend, Base.Fix1(logpdf, product.left), q) .+
             expectation_gradient(backend, Base.Fix1(logpdf, product.right), q)
     end
+    G <: AffineOf && gradient_pushforward_type(G, typeof(q)) !== nothing && return affine_gradient(backend, f, q)
     q isa NormalMeanVariance && return normalmeanvariance_gradient(backend, f, q)
     q isa ExponentialFamilyDistribution{NormalMeanVariance} && return normalmeanvariance_ef_gradient(backend, f, q)
     return gamma_ef_gradient(backend, f, q) # the exponential family form of a `Gamma`

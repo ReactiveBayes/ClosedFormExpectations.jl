@@ -71,6 +71,7 @@ include("expressions/Square.jl")
 include("expressions/Power.jl")
 include("expressions/xlog2x.jl")
 include("expressions/Abs.jl")
+include("expressions/Affine.jl")
 include("expressions/Probit.jl")
 include("expressions/GELU.jl")
 
@@ -92,11 +93,14 @@ include("Exponential/Exponential.jl")
 include("Normal/expectation.jl")
 include("Normal/relu_messages.jl")
 include("Normal/probit_gelu.jl")
+include("Normal/exponential_functions.jl")
 include("Normal/williams/normal.jl")
 include("Normal/williams/normal_mean_variance.jl")
 include("Normal/williams/ef_parametrization.jl")
 # mv normal
 include("MvNormal/expectation.jl")
+# affine functions of a normal
+include("Normal/affine.jl")
 
 # gamma
 include("Gamma/Gamma.jl")
