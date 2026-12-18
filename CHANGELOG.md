@@ -4,6 +4,28 @@ All notable changes to ClosedFormExpectations.jl are documented here. The format
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0]
+
+### Added
+
+- `PiecewiseLinear(knots, slopes; x0 = 0.0, y0 = 0.0)` and `LeakyReLU(a, b = 1.0)`, continuous
+  piecewise-linear functions on the real line (subtyping `Function` so they can be used directly
+  as deterministic nodes). Both have closed-form expectations and gradients under a univariate
+  Normal (and, composed with `Affine`, under a multivariate Normal). When all slopes have the same
+  nonzero sign, `is_strictly_monotone` is `true` and `pwl_inverse` returns the exact
+  `PiecewiseLinear` inverse.
+- `PiecewiseQuadraticKernel`, an unnormalised piecewise-quadratic log-density
+  `c₂ x² + c₁ x + c₀` on intervals between knots with optional step jumps at the knots, with a
+  closed-form expectation and gradient under a univariate Normal (and its `NormalMeanVariance` and
+  exponential family forms). The helpers `pwl_pullback_kernel(f, ξ, w)` and
+  `pwl_pushforward_kernel(f, ξ, w)` construct the pulled-back Gaussian log-density
+  `ξ f(x) - (w / 2) f(x)²` and the pushed-forward Gaussian log-density
+  `ξ f⁻¹(y) - (w / 2) f⁻¹(y)² + log|(f⁻¹)'(y)|` for any real natural parameters `ξ` and `w`
+  (proper or improper `w ≤ 0`).
+- `ClosedFormExpectationsInverseFunctionsExt`, a weak-dependency extension for
+  `InverseFunctions.jl` that defines `InverseFunctions.inverse` for `PiecewiseLinear`, returning
+  `pwl_inverse(f)` when `f` is strictly monotone and `InverseFunctions.NoInverse(f)` otherwise.
+
 ## [1.2.0]
 
 ### Added

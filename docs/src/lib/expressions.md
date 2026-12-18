@@ -113,6 +113,52 @@ BayesBase.expectation(ClosedFormExpectation(), Abs() ∘ Affine([0.5, -1.0], 0.2
 BayesBase.expectation_gradient(ClosedFormExpectation(), Abs() ∘ Affine([0.5, -1.0], 0.2), MvNormalMeanCovariance(zeros(2), [1.0 0.0; 0.0 1.0]))
 ```
 
+## [PiecewiseLinear](@id lib-piecewiselinear)
+
+```@docs
+PiecewiseLinear
+LeakyReLU
+ClosedFormExpectations.is_strictly_monotone
+ClosedFormExpectations.pwl_inverse
+```
+
+`PiecewiseLinear` subtypes `Function`, so it can be used directly as a deterministic activation node (for example `h := act(z)` in RxInfer). When all slopes have the same nonzero sign, it is a bijection ``\mathbb{R} \to \mathbb{R}`` with an exact `PiecewiseLinear` inverse; loading [InverseFunctions.jl](https://github.com/JuliaMath/InverseFunctions.jl) registers `InverseFunctions.inverse` via the [InverseFunctions extension](@ref ext-inversefunctions).
+
+```julia
+using ClosedFormExpectations, BayesBase, Distributions
+
+# Leaky ReLU with slopes (0.35, 1.0)
+lrelu = LeakyReLU(0.35, 1.0)
+BayesBase.expectation(ClosedFormExpectation(), lrelu, Normal(0.3, 0.8))
+BayesBase.expectation_gradient(ClosedFormExpectation(), lrelu, Normal(0.3, 0.8))
+
+# 3-segment piecewise-linear spline with knots at -0.3 and 0.3
+pwl3 = PiecewiseLinear((-0.3, 0.3), (0.35, 0.675, 1.0))
+BayesBase.expectation(ClosedFormExpectation(), pwl3, Normal(0.3, 0.8))
+```
+
+## [PiecewiseQuadraticKernel](@id lib-piecewisequadratickernel)
+
+```@docs
+PiecewiseQuadraticKernel
+ClosedFormExpectations.pwl_pullback_kernel
+ClosedFormExpectations.pwl_pushforward_kernel
+```
+
+Represents an unnormalised piecewise-quadratic log-density ``c_{2,j} x^2 + c_{1,j} x + c_{0,j}`` over intervals separated by knots ``t_1 < \dots < t_K``, with optional discontinuity jumps at the knots. Both the pullback ``\xi f(x) - \tfrac{w}{2} f(x)^2`` and the pushforward ``\xi f^{-1}(y) - \tfrac{w}{2} f^{-1}(y)^2 + \log|(f^{-1})'(y)|`` of a Gaussian message ``(\xi, w)`` through a [`PiecewiseLinear`](@ref) function take this form:
+
+```julia
+using ClosedFormExpectations, BayesBase, Distributions
+using ClosedFormExpectations: pwl_pullback_kernel, pwl_pushforward_kernel
+
+pwl3 = PiecewiseLinear((-0.3, 0.3), (0.35, 0.675, 1.0))
+k_back = pwl_pullback_kernel(pwl3, 0.6, 1.5)
+k_fwd  = pwl_pushforward_kernel(pwl3, 0.6, 1.5)
+
+BayesBase.expectation_gradient(ClosedFormExpectation(), k_back, Normal(0.2, 0.9))
+BayesBase.expectation_gradient(ClosedFormExpectation(), k_fwd, Normal(0.2, 0.9))
+```
+
 ## [Product](@id lib-product)
 
 ```@docs

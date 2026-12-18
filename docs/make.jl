@@ -17,6 +17,7 @@ makedocs(
         ],
         "Extensions" => [
             "Enzyme" => "extensions/enzyme.md",
+            "InverseFunctions" => "extensions/inversefunctions.md",
         ],
         "Extra" => [
             "Contributing" => "extra/contributing.md",
