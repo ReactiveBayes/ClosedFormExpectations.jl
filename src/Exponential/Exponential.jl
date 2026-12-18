@@ -52,3 +52,14 @@ end
     λ2 = mean(f.x)
     return @SVector [-1/λ2]
 end
+
+@supports_expectation function expectation(::ClosedFormExpectation, f::LogNormalKernel, q::Exponential)
+    u = log(mean(q)) - eulergamma
+    return (f.ξ - one(f.ξ)) * u - (f.w / 2) * (u^2 + convert(typeof(u), π)^2 / 6)
+end
+
+@supports_expectation_gradient function expectation_gradient(::ClosedFormExpectation, f::LogNormalKernel, q::Exponential)
+    λ = mean(q)
+    u = log(λ) - eulergamma
+    return @SVector [((f.ξ - one(f.ξ)) - f.w * u) / λ]
+end

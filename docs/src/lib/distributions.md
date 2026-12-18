@@ -49,6 +49,23 @@ BayesBase.expectation(ClosedFormExpectation(), f, Normal(0, 1))
 BayesBase.expectation_gradient(ClosedFormExpectation(), f, Normal(0, 1))
 ```
 
+## [LogNormalKernel](@id lib-lognormalkernel)
+
+```@docs
+LogNormalKernel
+```
+
+### Usage
+
+```julia
+using ClosedFormExpectations, BayesBase, Distributions
+
+# A Gaussian site (proper or improper, w ≤ 0) pushed forward through λ = exp(z)
+f = LogNormalKernel(0.5, -0.2)
+BayesBase.expectation(ClosedFormExpectation(), f, Gamma(2.5, 1.5))
+BayesBase.expectation_gradient(ClosedFormExpectation(), f, Gamma(2.5, 1.5))
+```
+
 ## [ReLU Factor Messages](@id lib-relu-messages)
 
 These types represent the exact factor-to-variable messages of a hard ReLU factor node
