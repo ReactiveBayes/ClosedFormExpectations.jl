@@ -4,6 +4,20 @@ All notable changes to ClosedFormExpectations.jl are documented here. The format
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `PiecewiseLinear(knots, slopes; x0 = 0.0, y0 = 0.0)` and `LeakyReLU(a, b = 1.0)` (subtyping
+  `Function`), with exact closed-form expectations and gradients under a univariate Normal (and
+  via `Affine` under multivariate Normals), plus `is_strictly_monotone` and `pwl_inverse`.
+- `PiecewiseQuadraticKernel`, `pwl_pullback_kernel`, and `pwl_pushforward_kernel`, representing
+  piecewise-quadratic log-densities with optional knot jumps (covering both Gaussian pullbacks and
+  Gaussian pushforwards through strictly monotone `PiecewiseLinear` functions), with exact
+  closed-form expectations and gradients under a univariate Normal.
+- `ClosedFormExpectationsInverseFunctionsExt` weak-dependency extension registering
+  `InverseFunctions.inverse` for `PiecewiseLinear`.
+
 ## [1.2.0]
 
 ### Added

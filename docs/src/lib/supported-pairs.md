@@ -137,6 +137,8 @@ Distribution ``q \sim \mathcal{N}(\mu, \sigma^2)``.
 | `Base.Fix1(logpdf, ReLUBackwardMessage(m_y, v_y))` | ``\mathbb{E}_q[\log m_{f \to x}(x)]``, ``m_{f \to x}(x) \propto \mathcal{N}(\max(0,x);\,m_y,v_y)`` |
 | `ClosedFormExpectations.Probit(a, b)` | ``\mathbb{E}_q[\Phi(a x + b)]`` |
 | `GELU()` | ``\mathbb{E}_q[x\,\Phi(x)]`` |
+| `PiecewiseLinear(knots, slopes)` / `LeakyReLU(a, b)` | ``\mathbb{E}_q[f(x)]`` for a continuous piecewise-linear function ``f`` |
+| `PiecewiseQuadraticKernel(...)` | ``\mathbb{E}_q[\ell(x)]`` for a piecewise-quadratic log-density (including `pwl_pullback_kernel` and `pwl_pushforward_kernel`) |
 | `exp` | ``\mathbb{E}_q[e^x] = e^{\mu + \sigma^2/2}`` |
 | `sin` | ``\mathbb{E}_q[\sin x] = \sin(\mu)\, e^{-\sigma^2/2}`` |
 | `cos` | ``\mathbb{E}_q[\cos x] = \cos(\mu)\, e^{-\sigma^2/2}`` |
@@ -170,6 +172,8 @@ A 2-element `SVector` with the derivatives ``[\nabla_\mu, \nabla_\sigma]``.
 | `LogGammaKernel(α, β)` | ``\mathbb{E}_q[(\beta x - e^x / \alpha) \cdot \nabla_{(\mu,\sigma)} \log q(x)]`` |
 | `ClosedFormExpectations.Probit(a, b)` | ``\mathbb{E}_q[\Phi(a x + b) \cdot \nabla_{(\mu,\sigma)} \log q(x)]`` |
 | `GELU()` | ``\mathbb{E}_q[x\,\Phi(x) \cdot \nabla_{(\mu,\sigma)} \log q(x)]`` |
+| `PiecewiseLinear(knots, slopes)` / `LeakyReLU(a, b)` | ``\mathbb{E}_q[f(x) \cdot \nabla_{(\mu,\sigma)} \log q(x)]`` |
+| `PiecewiseQuadraticKernel(...)` | ``\mathbb{E}_q[\ell(x) \cdot \nabla_{(\mu,\sigma)} \log q(x)]`` |
 | `exp` | ``\mathbb{E}_q[e^x \cdot \nabla_{(\mu,\sigma)} \log q(x)]`` |
 | `sin`, `cos` | ``\mathbb{E}_q[\sin x \cdot \nabla_{(\mu,\sigma)} \log q(x)]``, and the same for ``\cos x`` |
 | `sinh`, `cosh` | ``\mathbb{E}_q[\sinh x \cdot \nabla_{(\mu,\sigma)} \log q(x)]``, and the same for ``\cosh x`` |
